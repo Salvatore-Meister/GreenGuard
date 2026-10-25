@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenGuard – Smartes Pflanzen- & Urlaubs-Tool</title>
+    <style>
+        :root {
+            --bg-color: #0b131a;
+            --card-bg: #111b24;
+            --accent-green: #10b981;
+            --accent-gold: #f59e0b;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #1f2937;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: var(--accent-green);
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .card h2 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px 12px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--accent-green);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        button:active {
+            opacity: 0.8;
+        }
+
+        .result-box {
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .affiliate-box {
+            background-color: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 12px;
+        }
+
+        .affiliate-box h3 {
+            font-size: 14px;
+            color: var(--accent-gold);
+            margin-bottom: 6px;
+        }
+
+        .affiliate-item {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin-top: 4px;
+        }
+
+        .vacation-output {
+            background-color: #1a2634;
+            border-left: 4px solid var(--accent-gold);
+            padding: 10px;
+            font-size: 13px;
+            margin-top: 10px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🌿 GreenGuard</h1>
+            <p>Dein smarter Pflanzen-Assistent & Urlaubs-Sitter</p>
+        </header>
+
+        <!-- Sektion 1: Pflanzen-Check -->
+        <div class="card">
+            <h2>🌱 Pflanzen- & Gießberater</h2>
+            
+            <label for="plantSelect">Wähle deine Pflanze:</label>
+            <select id="plantSelect">
+                <option value="basilikum">Basilikum (Küche / Balkon)</option>
+                <option value="tomate">Tomaten (Sonnenseite)</option>
+                <option value="monstera">Monstera (Zimmer / Halbschatten)</option>
+            </select>
+
+            <label for="sunSelect">Standort / Sonne heute:</label>
+            <select id="sunSelect">
+                <option value="hoch">Viel Sonne / Heiß (>25°C)</option>
+                <option value="mittel">Normal / Halbschatten</option>
+                <option value="schatten">Schattig / Kühlen</option>
+            </select>
+
+            <button onclick="calculateWater()">Wasserbedarf berechnen</button>
+
+            <div id="plantResult" class="result-box" style="display: none;"></div>
+            
+            <!-- Monetarisierungs / Affiliate Empfehlung -->
+            <div id="affiliateSection" class="affiliate-box" style="display: none;">
+                <h3>🛍️ Perfektes Zubehör für deine Pflanze:</h3>
+                <div id="affiliateContent" class="affiliate-item"></div>
+                <a href="#" id="shopLink" class="shop-btn" target="_blank">Jetzt auf Amazon / Partner-Shop ansehen</a>
+            </div>
+        </div>
+
+        <!-- Sektion 2: Urlaubs-Modus -->
+        <div class="card">
+            <h2>✈️ Urlaubs-Sitter-Modus</h2>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Generiere einen einfachen Sitter-Plan für Freunde, wenn du weg bist.</p>
+
+            <label for="startDate">Urlaub von:</label>
+            <input type="date" id="startDate">
+
+            <label for="endDate">Urlaub bis:</label>
+            <input type="date" id="endDate">
+
+            <button style="background-color: var(--accent-gold); color: #000;" onclick="generateVacationLink()">Sitter-Link erstellen</button>
+
+            <div id="vacationResult" style="display: none;">
+                <div class="vacation-output" id="linkOutput"></div>
+                <p style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">Diesen Link einfach per WhatsApp an deinen Pflanzen-Sitter schicken!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const plantData = {
+            basilikum: {
+                name: "Basilikum",
+                waterHigh: "Täglich ca. 150-200 ml gießen. Erde muss konstant feucht sein!",
+                waterMid: "Alle 2 Tage ca. 120 ml gießen.",
+                waterLow: "Alle 3 Tage prüfen, nur mäßig gießen.",
+                soil: "Nährstoffreiche Bio-Kräutererde",
+                soilLink: "https://www.amazon.de/s?k=bio+kraeutererde"
+            },
+            tomate: {
+                name: "Tomate",
+                waterHigh: "Täglich morgens oder abends 300-400 ml direkt an die Wurzel!",
+                waterMid: "Alle 2 Tage ca. 250 ml gießen.",
+                waterLow: "Alle 3 Tage gießen, Staunässe vermeiden.",
+                soil: "Spezieller Tomaten-Dünger & nährstoffreiche Tomatenerde",
+                soilLink: "https://www.amazon.de/s?k=tomatenerde+bio"
+            },
+            monstera: {
+                name: "Monstera",
+                waterHigh: "Alle 5-7 Tage gründlich wässern (Erdballen antrocknen lassen).",
+                waterMid: "Alle 7-10 Tage gießen.",
+                waterLow: "Alle 10-14 Tage gießen, Blattwerk besprühen.",
+                soil: "Luftige Zimmerpflanzen- / Monstera-Erde mit Perlit",
+                soilLink: "https://www.amazon.de/s?k=monstera+erde"
+            }
+        };
+
+        function calculateWater() {
+            const plantKey = document.getElementById('plantSelect').value;
+            const sunKey = document.getElementById('sunSelect').value;
+            const plant = plantData[plantKey];
+
+            let text = "";
+            if (sunKey === 'hoch') text = `☀️ <strong>${plant.name}:</strong> ${plant.waterHigh}`;
+            else if (sunKey === 'mittel') text = `⛅ <strong>${plant.name}:</strong> ${plant.waterMid}`;
+            else text = `☁️ <strong>${plant.name}:</strong> ${plant.waterLow}`;
+
+            const resultBox = document.getElementById('plantResult');
+            resultBox.innerHTML = text;
+            resultBox.style.display = 'block';
+
+            // Affiliate / Produktempfehlung anzeigen
+            const affSection = document.getElementById('affiliateSection');
+            const affContent = document.getElementById('affiliateContent');
+            const shopLink = document.getElementById('shopLink');
+
+            affContent.innerHTML = `Empfohlene Erde / Zubehör: <strong>${plant.soil}</strong>`;
+            shopLink.href = plant.soilLink;
+            affSection.style.display = 'block';
+        }
+
+        function generateVacationLink() {
+            const start = document.getElementById('startDate').value;
+            const end = document.getElementById('endDate').value;
+            const resultDiv = document.getElementById('vacationResult');
+            const linkOutput = document.getElementById('linkOutput');
+
+            if (!start || !end) {
+                alert("Bitte wähle Start- und Enddatum aus!");
+                return;
+            }
+
+            const currentUrl = window.location.href.split('?')[0];
+            const shareableLink = `${currentUrl}?mode=sitter&from=${start}&to=${end}`;
+
+            linkOutput.innerText = shareableLink;
+            resultDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
