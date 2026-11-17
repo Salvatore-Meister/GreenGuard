@@ -3,285 +3,332 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GreenGuard – Smartes Pflanzen- & Urlaubs-Tool</title>
+    <title>Team-Hub | Das ehrliche Fundament</title>
     <style>
         :root {
-            --bg-color: #0b131a;
-            --card-bg: #111b24;
-            --accent-green: #10b981;
-            --accent-gold: #f59e0b;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --border-color: #1f2937;
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #38bdf8;
+            --accent: #10b981;
+            --warning: #f59e0b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #475569;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
         body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-color);
-            color: var(--text-main);
-            padding: 20px;
-            display: flex;
-            justify-content: center;
+            color: var(--text);
+            margin: 0;
+            padding: 15px;
         }
-
         .container {
-            width: 100%;
-            max-width: 480px;
+            max-width: 650px;
+            margin: 0 auto;
         }
-
         header {
             text-align: center;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
-
-        header h1 {
-            font-size: 24px;
-            color: var(--accent-green);
-            margin-bottom: 6px;
-        }
-
-        header p {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
+        h1 { color: var(--primary); font-size: 1.7rem; margin-bottom: 5px; }
+        p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
+        
         .card {
             background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 18px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
         }
-
-        .card h2 {
-            font-size: 16px;
+        h2 { font-size: 1.1rem; color: var(--primary); margin-top: 0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; }
+        
+        .form-group {
             margin-bottom: 12px;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
-
-        label {
-            display: block;
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-        }
-
-        select, input {
+        label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px; }
+        input, select, textarea {
             width: 100%;
-            padding: 10px 12px;
-            background-color: var(--bg-color);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
+            padding: 10px;
             border-radius: 8px;
-            font-size: 14px;
-            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            background-color: #0f172a;
+            color: var(--text);
+            box-sizing: border-box;
+            font-size: 0.9rem;
         }
-
+        textarea { resize: vertical; height: 60px; }
+        
         button {
-            width: 100%;
-            background-color: var(--accent-green);
-            color: #fff;
-            border: none;
             padding: 12px;
+            border: none;
             border-radius: 8px;
-            font-weight: 600;
-            font-size: 15px;
+            font-weight: bold;
             cursor: pointer;
             transition: opacity 0.2s;
+            width: 100%;
+            font-size: 0.95rem;
         }
+        button:hover { opacity: 0.9; }
+        .btn-primary { background-color: var(--accent); color: #000; margin-top: 5px; }
+        .btn-warning { background-color: var(--warning); color: #000; margin-top: 5px; }
 
-        button:active {
-            opacity: 0.8;
-        }
-
-        .result-box {
-            background-color: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            border-radius: 8px;
-            padding: 12px;
-            margin-top: 12px;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .affiliate-box {
-            background-color: rgba(245, 158, 11, 0.1);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            border-radius: 8px;
-            padding: 12px;
-            margin-top: 12px;
-        }
-
-        .affiliate-box h3 {
-            font-size: 14px;
-            color: var(--accent-gold);
-            margin-bottom: 6px;
-        }
-
-        .affiliate-item {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-        }
-
-        .shop-btn {
-            display: inline-block;
-            background-color: var(--accent-gold);
-            color: #000;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 12px;
-            padding: 6px 10px;
-            border-radius: 6px;
-            margin-top: 4px;
-        }
-
-        .vacation-output {
-            background-color: #1a2634;
-            border-left: 4px solid var(--accent-gold);
-            padding: 10px;
-            font-size: 13px;
+        table {
+            width: 100%;
+            border-collapse: collapse;
             margin-top: 10px;
-            word-break: break-all;
+            font-size: 0.85rem;
         }
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        th { color: var(--primary); }
+        
+        .badge {
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .badge-pending { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+        .badge-done { background: rgba(16, 185, 129, 0.2); color: var(--accent); }
+
+        .stats-box {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+        }
+        .stat-item {
+            background: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 8px;
+            flex: 1;
+            margin: 0 4px;
+        }
+        .stat-value { font-size: 1.2rem; font-weight: bold; color: var(--accent); }
+        .stat-label { font-size: 0.7rem; color: var(--text-muted); }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <h1>🌿 GreenGuard</h1>
-            <p>Dein smarter Pflanzen-Assistent & Urlaubs-Sitter</p>
-        </header>
+<div class="container">
+    <header>
+        <h1>Team-Hub</h1>
+        <p class="subtitle">Das ehrliche Fundament für Teamarbeit & faire Belohnung</p>
+    </header>
 
-        <!-- Sektion 1: Pflanzen-Check -->
-        <div class="card">
-            <h2>🌱 Pflanzen- & Gießberater</h2>
-            
-            <label for="plantSelect">Wähle deine Pflanze:</label>
-            <select id="plantSelect">
-                <option value="basilikum">Basilikum (Küche / Balkon)</option>
-                <option value="tomate">Tomaten (Sonnenseite)</option>
-                <option value="monstera">Monstera (Zimmer / Halbschatten)</option>
-            </select>
-
-            <label for="sunSelect">Standort / Sonne heute:</label>
-            <select id="sunSelect">
-                <option value="hoch">Viel Sonne / Heiß (>25°C)</option>
-                <option value="mittel">Normal / Halbschatten</option>
-                <option value="schatten">Schattig / Kühlen</option>
-            </select>
-
-            <button onclick="calculateWater()">Wasserbedarf berechnen</button>
-
-            <div id="plantResult" class="result-box" style="display: none;"></div>
-            
-            <!-- Monetarisierungs / Affiliate Empfehlung -->
-            <div id="affiliateSection" class="affiliate-box" style="display: none;">
-                <h3>🛍️ Perfektes Zubehör für deine Pflanze:</h3>
-                <div id="affiliateContent" class="affiliate-item"></div>
-                <a href="#" id="shopLink" class="shop-btn" target="_blank">Jetzt auf Amazon / Partner-Shop ansehen</a>
+    <!-- Punkte & Status Übersicht -->
+    <div class="card">
+        <h2>Aktueller Team-Stand</h2>
+        <div class="stats-box">
+            <div class="stat-item">
+                <div class="stat-value" id="total-points">0</div>
+                <div class="stat-label">Team-Punkte</div>
             </div>
-        </div>
-
-        <!-- Sektion 2: Urlaubs-Modus -->
-        <div class="card">
-            <h2>✈️ Urlaubs-Sitter-Modus</h2>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Generiere einen einfachen Sitter-Plan für Freunde, wenn du weg bist.</p>
-
-            <label for="startDate">Urlaub von:</label>
-            <input type="date" id="startDate">
-
-            <label for="endDate">Urlaub bis:</label>
-            <input type="date" id="endDate">
-
-            <button style="background-color: var(--accent-gold); color: #000;" onclick="generateVacationLink()">Sitter-Link erstellen</button>
-
-            <div id="vacationResult" style="display: none;">
-                <div class="vacation-output" id="linkOutput"></div>
-                <p style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">Diesen Link einfach per WhatsApp an deinen Pflanzen-Sitter schicken!</p>
+            <div class="stat-item">
+                <div class="stat-value" id="completed-tasks">0</div>
+                <div class="stat-label">Erledigte Aufgaben</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="current-level">Level 1</div>
+                <div class="stat-label">Stufe</div>
             </div>
         </div>
     </div>
 
-    <script>
-        const plantData = {
-            basilikum: {
-                name: "Basilikum",
-                waterHigh: "Täglich ca. 150-200 ml gießen. Erde muss konstant feucht sein!",
-                waterMid: "Alle 2 Tage ca. 120 ml gießen.",
-                waterLow: "Alle 3 Tage prüfen, nur mäßig gießen.",
-                soil: "Nährstoffreiche Bio-Kräutererde",
-                soilLink: "https://www.amazon.de/s?k=bio+kraeutererde"
-            },
-            tomate: {
-                name: "Tomate",
-                waterHigh: "Täglich morgens oder abends 300-400 ml direkt an die Wurzel!",
-                waterMid: "Alle 2 Tage ca. 250 ml gießen.",
-                waterLow: "Alle 3 Tage gießen, Staunässe vermeiden.",
-                soil: "Spezieller Tomaten-Dünger & nährstoffreiche Tomatenerde",
-                soilLink: "https://www.amazon.de/s?k=tomatenerde+bio"
-            },
-            monstera: {
-                name: "Monstera",
-                waterHigh: "Alle 5-7 Tage gründlich wässern (Erdballen antrocknen lassen).",
-                waterMid: "Alle 7-10 Tage gießen.",
-                waterLow: "Alle 10-14 Tage gießen, Blattwerk besprühen.",
-                soil: "Luftige Zimmerpflanzen- / Monstera-Erde mit Perlit",
-                soilLink: "https://www.amazon.de/s?k=monstera+erde"
-            }
-        };
+    <!-- Schritt 1: Aufgabe auswählen & Selbstverpflichtung -->
+    <div class="card" id="step-1-card">
+        <h2>1. Aufgabe wählen & Selbstverpflichtung</h2>
+        <div class="form-group">
+            <label>Wer übernimmt die Aufgabe?</label>
+            <input type="text" id="worker-name" placeholder="Dein Name (z.B. Marco)">
+        </div>
+        <div class="form-group">
+            <label>Aufgabe auswählen:</label>
+            <select id="task-select">
+                <option value="Lagerordnung & Sauberkeit">🧹 Lagerordnung & Sauberkeit</option>
+                <option value="Reklamationsfreie Zone prüfen">📦 Reklamationsfreie Zone prüfen</option>
+                <option value="Gemeinsamer Werkzeug-Check">🔧 Gemeinsamer Werkzeug-Check</option>
+                <option value="Sonderprojekt / Optimierung">🚀 Sonderprojekt / Optimierung</option>
+            </select>
+        </div>
+        <button class="btn-warning" onclick="claimTask()">Aufgabe übernehmen (Verpflichtung)</button>
+    </div>
 
-        function calculateWater() {
-            const plantKey = document.getElementById('plantSelect').value;
-            const sunKey = document.getElementById('sunSelect').value;
-            const plant = plantData[plantKey];
+    <!-- Schritt 2: Kontrolle & Punktevergabe (4-Augen-Prinzip) -->
+    <div class="card" id="step-2-card" style="display:none; border: 1px solid var(--warning);">
+        <h2>2. 4-Augen-Prinzip & Kontrolle</h2>
+        <p style="font-size: 0.85rem; color: var(--warning); margin-top:0;">Aktive Aufgabe: <span id="active-task-name" style="font-weight:bold;"></span> (von <span id="active-worker-name"></span>)</p>
+        
+        <div class="form-group">
+            <label>Name des Kontrolleurs:</label>
+            <input type="text" id="controller-name" placeholder="Name des Prüfers (z.B. Klaus)">
+        </div>
+        <div class="form-group">
+            <label>Punkte für Sauberkeit (Max. 12 Pkt):</label>
+            <input type="number" id="pts-clean" min="0" max="12" value="10">
+        </div>
+        <div class="form-group">
+            <label>Punkte für richtige Ausführung (Max. 13 Pkt):</label>
+            <input type="number" id="pts-accuracy" min="0" max="13" value="12">
+        </div>
+        <div class="form-group">
+            <label>Feedback / Kommentar (Kurz & Ehrlich):</label>
+            <textarea id="task-feedback" placeholder="z.B. Sauber gearbeitet, alles super top!"></textarea>
+        </div>
+        <button class="btn-primary" onclick="completeAndRateTask()">Prüfen, Punkte vergeben & Abschließen</button>
+    </div>
 
-            let text = "";
-            if (sunKey === 'hoch') text = `☀️ <strong>${plant.name}:</strong> ${plant.waterHigh}`;
-            else if (sunKey === 'mittel') text = `⛅ <strong>${plant.name}:</strong> ${plant.waterMid}`;
-            else text = `☁️ <strong>${plant.name}:</strong> ${plant.waterLow}`;
+    <!-- Protokoll & Statistik -->
+    <div class="card">
+        <h2>3. Statistik & Aufgaben-Protokoll</h2>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aufgabe / Wer</th>
+                        <th>Prüfer</th>
+                        <th>Punkte</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="task-log">
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: var(--text-muted);">Noch keine Aufgaben im System.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-            const resultBox = document.getElementById('plantResult');
-            resultBox.innerHTML = text;
-            resultBox.style.display = 'block';
+    <!-- Belohnungs-Tabelle -->
+    <div class="card">
+        <h2>4. Belohnungs-Tabelle (Team-Meilensteine)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ziel</th>
+                    <th>Gemeinsame Belohnung</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>30 Pkt</td>
+                    <td>☕ Extra Kaffeepause im Team</td>
+                    <td><span id="reward-1" style="color: var(--text-muted);">Gesperrt</span></td>
+                </tr>
+                <tr>
+                    <td>70 Pkt</td>
+                    <td>⚽ Tischkicker-Turnier in der Mittagspause</td>
+                    <td><span id="reward-2" style="color: var(--text-muted);">Gesperrt</span></td>
+                </tr>
+                <tr>
+                    <td>150 Pkt</td>
+                    <td>🕒 Freitags-Flex (Früher nach Hause)</td>
+                    <td><span id="reward-3" style="color: var(--text-muted);">Gesperrt</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
 
-            // Affiliate / Produktempfehlung anzeigen
-            const affSection = document.getElementById('affiliateSection');
-            const affContent = document.getElementById('affiliateContent');
-            const shopLink = document.getElementById('shopLink');
+<script>
+    let totalPoints = 0;
+    let taskCount = 0;
+    let tasksLog = [];
+    let currentTask = null;
 
-            affContent.innerHTML = `Empfohlene Erde / Zubehör: <strong>${plant.soil}</strong>`;
-            shopLink.href = plant.soilLink;
-            affSection.style.display = 'block';
+    function claimTask() {
+        const worker = document.getElementById('worker-name').value.trim();
+        const task = document.getElementById('task-select').value;
+
+        if(!worker) {
+            alert("Bitte gib deinen Namen ein, um die Aufgabe zu übernehmen!");
+            return;
         }
 
-        function generateVacationLink() {
-            const start = document.getElementById('startDate').value;
-            const end = document.getElementById('endDate').value;
-            const resultDiv = document.getElementById('vacationResult');
-            const linkOutput = document.getElementById('linkOutput');
+        currentTask = { worker, task };
+        
+        // UI umschalten auf Kontroll-Modus
+        document.getElementById('active-task-name').innerText = task;
+        document.getElementById('active-worker-name').innerText = worker;
+        document.getElementById('step-1-card').style.display = 'none';
+        document.getElementById('step-2-card').style.display = 'block';
+    }
 
-            if (!start || !end) {
-                alert("Bitte wähle Start- und Enddatum aus!");
-                return;
-            }
+    function completeAndRateTask() {
+        const controller = document.getElementById('controller-name').value.trim();
+        const cleanPts = parseInt(document.getElementById('pts-clean').value) || 0;
+        const accuracyPts = parseInt(document.getElementById('pts-accuracy').value) || 0;
+        const feedback = document.getElementById('task-feedback').value.trim();
 
-            const currentUrl = window.location.href.split('?')[0];
-            const shareableLink = `${currentUrl}?mode=sitter&from=${start}&to=${end}`;
-
-            linkOutput.innerText = shareableLink;
-            resultDiv.style.display = 'block';
+        if(!controller) {
+            alert("Bitte gib den Namen des Kontrolleurs ein (4-Augen-Prinzip)!");
+            return;
         }
-    </script>
+
+        const earnedPoints = cleanPts + accuracyPts;
+        totalPoints += earnedPoints;
+        taskCount += 1;
+
+        // Log eintragen
+        tasksLog.unshift({
+            task: currentTask.task,
+            worker: currentTask.worker,
+            controller: controller,
+            points: earnedPoints,
+            feedback: feedback
+        });
+
+        updateUI();
+
+        // Zurücksetzen
+        document.getElementById('worker-name').value = '';
+        document.getElementById('controller-name').value = '';
+        document.getElementById('task-feedback').value = '';
+        document.getElementById('step-2-card').style.display = 'none';
+        document.getElementById('step-1-card').style.display = 'block';
+        currentTask = null;
+
+        alert(`Starke Arbeit! ${earnedPoints} Punkte wurden erfolgreich gutgeschrieben und im Protokoll gespeichert! 🚀`);
+    }
+
+    function updateUI() {
+        document.getElementById('total-points').innerText = totalPoints;
+        document.getElementById('completed-tasks').innerText = taskCount;
+        document.getElementById('current-level').innerText = "Level " + (1 + Math.floor(totalPoints / 50));
+
+        // Tabelle aktualisieren
+        const logContainer = document.getElementById('task-log');
+        logContainer.innerHTML = '';
+        tasksLog.forEach(item => {
+            logContainer.innerHTML += `
+                <tr>
+                    <td><strong>${item.task}</strong><br><span style="color:var(--text-muted); font-size:0.75rem;">Von: ${item.worker}</span></td>
+                    <td>${item.controller}<br><span style="color:var(--text-muted); font-size:0.7rem;" title="${item.feedback}">💬 "${item.feedback || 'Kein Kommentar'}"</span></td>
+                    <td><strong style="color:var(--accent);">+${item.points} Pkt</strong></td>
+                    <td><span class="badge badge-done">Geprüft ✓</span></td>
+                </tr>
+            `;
+        });
+
+        // Belohnungen freischalten
+        if(totalPoints >= 30) {
+            document.getElementById('reward-1').innerText = "Freigeschaltet! 🎉";
+            document.getElementById('reward-1').style.color = "var(--accent)";
+        }
+        if(totalPoints >= 70) {
+            document.getElementById('reward-2').innerText = "Freigeschaltet! 🎉";
+            document.getElementById('reward-2').style.color = "var(--accent)";
+        }
+        if(totalPoints >= 150) {
+            document.getElementById('reward-3').innerText = "Freigeschaltet! 🎉";
+            document.getElementById('reward-3').style.color = "var(--accent)";
+        }
+    }
+</script>
+
 </body>
 </html>
